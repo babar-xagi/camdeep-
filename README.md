@@ -1,11 +1,78 @@
-# 🌟 CAMDEEP Project
+# 🌟 CAMDEEP
 ### A Real-World Educational Framework with Global Competencies
 
-CAMDEEP is an innovative educational initiative designed to equip students with essential 21st-century life skills. It bridges the gap between traditional academic learning and real-world practical competencies, preparing students for future careers, entrepreneurship, and responsible citizenship.
+CAMDEEP is a Grades 6–10 life-skills platform. Schools teach seven skills through monthly chapters, classroom projects, and trainer visits. The current app is a **SvelteKit website**, a **Django-Bolt JSON API**, and **Django admin** for staff operations.
 
-The current application is a Django-Bolt JSON API with a SvelteKit frontend. Django admin remains available for content and school operations.
+![CAMDEEP homepage](doc/images/home.png)
 
-## Run locally
+<p align="center">
+  <img src="doc/images/home-mobile.png" alt="CAMDEEP homepage on mobile" width="280" />
+</p>
+
+## 📚 Documentation
+
+Detailed guides live in [`doc/`](doc/README.md):
+
+| Guide | What it covers |
+| --- | --- |
+| [👤 User guide](doc/USER_GUIDE.md) | Browse the site, register, view a profile, verify a certificate |
+| [🛠️ Developer guide](doc/DEVELOPER_GUIDE.md) | Tools, repo layout, conventions, and tests |
+| [🏗️ Architecture](doc/ARCHITECTURE.md) | How the UI, API, admin, and database work together |
+| [🔌 API reference](doc/API_REFERENCE.md) | Every public and authenticated endpoint |
+| [⚙️ Setup](doc/SETUP.md) | Install, seed, run, and troubleshoot |
+| [🗃️ Data model](doc/DATA_MODEL.md) | Django apps, models, and relationships |
+| [🧭 Admin guide](doc/ADMIN_GUIDE.md) | Manage schools, content, and certificates |
+
+## 🏗️ Architecture
+
+![CAMDEEP architecture](doc/images/architecture.svg)
+
+```mermaid
+flowchart LR
+    Visitor[Visitor / student] --> UI[SvelteKit UI :5173]
+    Staff[Staff] --> Admin[Django admin /admin]
+    UI -->|JSON + JWT| API[Django-Bolt API :8000]
+    Admin --> DB[(SQLite or PostgreSQL)]
+    API --> DB
+```
+
+1. The browser loads the SvelteKit site on port 5173.
+2. Pages call `http://127.0.0.1:8000/api` for JSON.
+3. Login returns a JWT. The website stores it and sends `Authorization: Bearer ...` for profile requests.
+4. Staff edit schools, programs, blog posts, and certificates in Django admin.
+5. Django models persist in SQLite locally, or PostgreSQL when `DATABASE_URL` starts with `postgresql://`.
+
+## 🧰 Tools and technologies
+
+| Layer | Tools |
+| --- | --- |
+| Frontend | SvelteKit 3, Svelte 5, Tailwind CSS 4, Vite, TypeScript |
+| API | Django 6.0.4, django-bolt 0.14.1, JWT, CORS, OpenAPI `/docs` |
+| Admin | Django admin at `/admin/` |
+| Data | SQLite by default, optional PostgreSQL, Pillow media files |
+| Tests | pytest, pytest-django, svelte-check |
+
+## 🖼️ UI screenshots
+
+| Skills | Programs |
+| --- | --- |
+| ![Skills](doc/images/skills.png) | ![Programs](doc/images/programs.png) |
+
+| Partner schools | Student profile |
+| --- | --- |
+| ![Schools](doc/images/schools.png) | ![Profile](doc/images/profile.png) |
+
+| Login | Certificate check |
+| --- | --- |
+| ![Login](doc/images/login.png) | ![Certificates](doc/images/certificates.png) |
+
+| API docs | Django admin |
+| --- | --- |
+| ![API docs](doc/images/api-docs.png) | ![Admin](doc/images/admin-home.png) |
+
+More screens, including skill detail, blog, FAQ, contact, and the mobile menu, are in [`doc/images/`](doc/images/) and the [user guide](doc/USER_GUIDE.md).
+
+## 🚀 Run locally
 
 ```bash
 python3 -m venv .venv
@@ -24,19 +91,30 @@ npm install
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-- Public site: http://127.0.0.1:5173
-- API docs: http://127.0.0.1:8000/docs
-- Django admin: http://127.0.0.1:8000/admin/
+| Service | URL |
+| --- | --- |
+| Public site | http://127.0.0.1:5173 |
+| API | http://127.0.0.1:8000/api |
+| API docs | http://127.0.0.1:8000/docs |
+| Django admin | http://127.0.0.1:8000/admin/ |
 
 Demo accounts created by `seed_demo`:
 
 | Role | Username | Password |
-|------|----------|----------|
-| Admin | admin | CamdeepAdmin123! |
-| Student | student | CamdeepStudent123! |
-| Trainer | trainer | CamdeepTrainer123! |
+| --- | --- | --- |
+| Admin | `admin` | `CamdeepAdmin123!` |
+| Student | `student` | `CamdeepStudent123!` |
+| Trainer | `trainer` | `CamdeepTrainer123!` |
 
 The frontend reads `PUBLIC_API_URL` and defaults to `http://127.0.0.1:8000/api`.
+
+Demo certificate ID for local verification:
+
+```text
+014cd3a1-3f53-4482-b501-7ec0fd62981b
+```
+
+Full install notes are in [doc/SETUP.md](doc/SETUP.md).
 
 ---
 
@@ -44,7 +122,7 @@ The frontend reads `PUBLIC_API_URL` and defaults to `http://127.0.0.1:8000/api`.
 
 **CAMDEEP** stands for a transformative approach to education that focuses on developing students' cognitive, practical, and ethical abilities. The project introduces structured training programs, interactive activities, and project-based learning for students from Grade 6 to Grade 10.
 
-The initiative aims to nurture creativity, analytical thinking, and problem-solving skills—ensuring that students are prepared for both academic success and professional excellence.
+The initiative aims to nurture creativity, analytical thinking, and problem-solving skills, preparing students for both academic success and professional excellence.
 
 ---
 
@@ -77,7 +155,7 @@ Each skill is designed to prepare students for real-life challenges and future c
 ## 📚 Program Structure
 
 | Component | Details |
-|----------|---------|
+| --- | --- |
 | Target Audience | Students of Grades 6–10 |
 | Chapters | 7 Skills-Based Chapters |
 | Activities per Chapter | 2 Projects |
@@ -98,6 +176,8 @@ CAMDEEP collaborates with schools through a formal **Memorandum of Understanding
 - Student Worksheets and Assessments
 - Teacher Guidance and Feedback
 - Certification and Evaluation
+
+A school appears on the public site only when its partnership is active and the MOU is signed.
 
 ---
 
@@ -142,7 +222,7 @@ CAMDEEP prepares students for the modern job market by developing:
 ## 📊 CAMDEEP vs Traditional Education
 
 | Feature | Traditional Education | CAMDEEP |
-|---------|----------------------|---------|
+| --- | --- | --- |
 | Focus | Exams & Memorization | Skills & Practical Learning |
 | Learning Style | Theory-Based | Project-Based |
 | Student Role | Passive | Active |
@@ -181,7 +261,7 @@ CAMDEEP is currently collaborating with multiple schools to integrate life skill
 
 ## 📄 License
 
-This project is proprietary and intended for educational and institutional collaboration. Unauthorized use or reproduction without permission is prohibited.
+This project is released under the [MIT License](LICENSE).
 
 ---
 
@@ -189,7 +269,7 @@ This project is proprietary and intended for educational and institutional colla
 
 For collaborations, partnerships, or inquiries, please contact:
 
-📧 Email: camdeep.official@gmail.com *(Add your official email)*  
+📧 Email: info@camdeep.edu  
 📞 Phone: +92 316 8494258  
 📍 Lahore, Pakistan
 
