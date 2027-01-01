@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+	--font-display: 'Fraunces', serif;
+	--font-sans: 'Source Sans 3', sans-serif;
+	--color-ink: #10203a;
+	--color-navy: #16325c;
+	--color-blue: #2563eb;
+	--color-gold: #c9a227;
+	--color-sand: #f6f1e7;
+	--color-paper: #fffdf8;
+}
+
+html,
+body {
+	background: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+	font-family: var(--font-display);
+}
