@@ -1,20 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap');
 @import 'tailwindcss';
 
 @theme {
-	--font-display: 'Fraunces', serif;
-	--font-sans: 'Source Sans 3', sans-serif;
-	--color-ink: #10203a;
-	--color-navy: #16325c;
-	--color-blue: #2563eb;
-	--color-gold: #c9a227;
-	--color-sand: #f6f1e7;
-	--color-paper: #fffdf8;
+	--font-display: 'Syne', sans-serif;
+	--font-sans: 'Manrope', sans-serif;
+	--color-ink: #0c1424;
+	--color-navy: #12203a;
+	--color-blue: #2f6bff;
+	--color-gold: #e2b84a;
+	--color-sand: #f4efe4;
+	--color-paper: #f6f3ec;
+	--color-mist: #e8eefc;
+	--color-card: #fffcf7;
 }
 
 html,
 body {
-	background: var(--color-paper);
+	background:
+		radial-gradient(circle at top left, rgba(47, 107, 255, 0.08), transparent 28%),
+		radial-gradient(circle at top right, rgba(226, 184, 74, 0.12), transparent 24%),
+		var(--color-paper);
 	color: var(--color-ink);
 	font-family: var(--font-sans);
 }
@@ -24,4 +29,151 @@ h2,
 h3,
 .font-display {
 	font-family: var(--font-display);
+	letter-spacing: -0.04em;
+}
+
+.page {
+	margin-inline: auto;
+	max-width: 72rem;
+	padding: 3.5rem 1.25rem 1rem;
+}
+
+.page-narrow {
+	max-width: 48rem;
+}
+
+.page-auth {
+	max-width: 28rem;
+}
+
+.eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	border-radius: 999px;
+	background: rgba(47, 107, 255, 0.08);
+	padding: 0.35rem 0.8rem;
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--color-blue);
+}
+
+.eyebrow-gold {
+	background: rgb(255 255 255 / 0.1);
+	color: var(--color-gold);
+}
+
+.lede {
+	margin-top: 1rem;
+	max-width: 40rem;
+	font-size: 1.125rem;
+	line-height: 1.7;
+	color: rgb(18 32 58 / 0.72);
+}
+
+.card {
+	border: 1px solid rgb(18 32 58 / 0.08);
+	border-radius: 1.6rem;
+	background: var(--color-card);
+	box-shadow: 0 18px 40px rgb(18 32 58 / 0.05);
+	transition:
+		transform 180ms ease,
+		box-shadow 180ms ease,
+		border-color 180ms ease;
+}
+
+.card-hover:hover {
+	transform: translateY(-4px);
+	border-color: rgb(47 107 255 / 0.22);
+	box-shadow: 0 24px 50px rgb(18 32 58 / 0.1);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	padding: 0.85rem 1.35rem;
+	font-size: 0.95rem;
+	font-weight: 700;
+	transition:
+		transform 160ms ease,
+		background 160ms ease,
+		box-shadow 160ms ease;
+}
+
+.btn:hover {
+	transform: translateY(-1px);
+}
+
+.btn-primary {
+	background: linear-gradient(135deg, #2f6bff, #1d4ed8);
+	color: white;
+	box-shadow: 0 12px 24px rgb(47 107 255 / 0.28);
+}
+
+.btn-gold {
+	background: linear-gradient(135deg, #f0c85a, #d4a62d);
+	color: #12203a;
+	box-shadow: 0 12px 24px rgb(226 184 74 / 0.28);
+}
+
+.btn-ghost {
+	border: 1px solid rgb(255 255 255 / 0.22);
+	background: rgb(255 255 255 / 0.06);
+	color: white;
+}
+
+.btn-dark {
+	background: var(--color-navy);
+	color: white;
+}
+
+.field {
+	width: 100%;
+	border: 1px solid rgb(18 32 58 / 0.1);
+	border-radius: 1rem;
+	background: white;
+	padding: 0.9rem 1rem;
+	outline: none;
+	transition:
+		border-color 160ms ease,
+		box-shadow 160ms ease;
+}
+
+.field:focus {
+	border-color: rgb(47 107 255 / 0.55);
+	box-shadow: 0 0 0 4px rgb(47 107 255 / 0.12);
+}
+
+.icon-chip {
+	display: grid;
+	place-items: center;
+	width: 3.25rem;
+	height: 3.25rem;
+	border-radius: 1.1rem;
+	background: linear-gradient(180deg, #eef3ff, #f8f1dc);
+	font-size: 1.5rem;
+}
+
+.hero-panel {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(circle at 80% 20%, rgba(226, 184, 74, 0.28), transparent 26%),
+		radial-gradient(circle at 10% 90%, rgba(47, 107, 255, 0.35), transparent 30%),
+		linear-gradient(160deg, #0d1730 0%, #16325c 55%, #1b3f78 100%);
+	color: white;
+}
+
+.hero-panel::after {
+	content: '';
+	position: absolute;
+	inset: auto -10% -40% 40%;
+	height: 22rem;
+	border-radius: 999px;
+	background: rgb(255 255 255 / 0.05);
+	filter: blur(10px);
 }

@@ -15,12 +15,14 @@
 	});
 </script>
 
-<section class="mx-auto max-w-3xl px-4 py-16">
-	<h1 class="text-5xl">FAQ</h1>
+<section class="page page-narrow">
+	<p class="eyebrow">Help</p>
+	<h1 class="mt-4 text-5xl">FAQ</h1>
+	<p class="lede">Answers for schools, trainers, students, and families.</p>
 	{#if error}<p class="mt-8 text-red-700">{error}</p>{/if}
 	<div class="mt-8 space-y-4">
 		{#each faqs as faq}
-			<details class="rounded-2xl border border-navy/10 p-5">
+			<details class="card p-5">
 				<summary class="cursor-pointer font-semibold">{faq.question}</summary>
 				<p class="mt-3 text-navy/75">{faq.answer}</p>
 			</details>

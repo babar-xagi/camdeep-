@@ -23,17 +23,18 @@
 	});
 </script>
 
-<section class="mx-auto max-w-6xl px-4 py-16">
-	<h1 class="text-5xl">Programs</h1>
-	<p class="mt-4 max-w-2xl text-navy/70">Published CAMDEEP programs for classroom implementation.</p>
+<section class="page">
+	<p class="eyebrow">Programs</p>
+	<h1 class="mt-4 text-5xl md:text-6xl">Classroom programs</h1>
+	<p class="lede">Published CAMDEEP programs for classroom implementation.</p>
 	{#if error}<p class="mt-8 text-red-700">{error}</p>{/if}
 	<div class="mt-10 grid gap-5 md:grid-cols-2">
 		{#each programs as program}
-			<a href={`/programs/${program.slug}`} class="rounded-2xl border border-navy/10 bg-white p-6">
+			<a href={`/programs/${program.slug}`} class="card card-hover p-6">
 				<p class="text-sm font-semibold text-blue">{program.skill.icon} {program.skill.name} · Grade {program.target_grade}</p>
-				<h2 class="mt-2 text-2xl">{program.name}</h2>
+				<h2 class="mt-3 text-2xl">{program.name}</h2>
 				<p class="mt-3 text-navy/70">{program.description}</p>
-				<p class="mt-4 text-sm text-navy/50">{program.duration_days} days</p>
+				<p class="mt-5 text-sm font-semibold text-navy/45">{program.duration_days} days</p>
 			</a>
 		{/each}
 	</div>

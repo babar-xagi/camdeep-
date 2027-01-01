@@ -2,8 +2,9 @@
 	import { page } from '$app/state';
 </script>
 
-<section class="mx-auto max-w-xl px-4 py-20 text-center">
-	<h1 class="text-4xl">Something went wrong</h1>
-	<p class="mt-4 text-navy/70">{page.error?.message ?? 'Please try again.'}</p>
-	<a href="/" class="mt-6 inline-block font-semibold text-blue">Back home</a>
+<section class="page page-narrow text-center">
+	<p class="eyebrow">Error</p>
+	<h1 class="mt-4 text-5xl">Something went wrong</h1>
+	<p class="lede mx-auto">{page.error?.message ?? 'Please try again.'}</p>
+	<a href="/" class="btn btn-primary mt-6">Back home</a>
 </section>
