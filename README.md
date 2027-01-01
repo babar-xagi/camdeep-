@@ -3,6 +3,41 @@
 
 CAMDEEP is an innovative educational initiative designed to equip students with essential 21st-century life skills. It bridges the gap between traditional academic learning and real-world practical competencies, preparing students for future careers, entrepreneurship, and responsible citizenship.
 
+The current application is a Django-Bolt JSON API with a SvelteKit frontend. Django admin remains available for content and school operations.
+
+## Run locally
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo
+python manage.py runbolt --dev
+```
+
+In a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+- Public site: http://127.0.0.1:5173
+- API docs: http://127.0.0.1:8000/docs
+- Django admin: http://127.0.0.1:8000/admin/
+
+Demo accounts created by `seed_demo`:
+
+| Role | Username | Password |
+|------|----------|----------|
+| Admin | admin | CamdeepAdmin123! |
+| Student | student | CamdeepStudent123! |
+| Trainer | trainer | CamdeepTrainer123! |
+
+The frontend reads `PUBLIC_API_URL` and defaults to `http://127.0.0.1:8000/api`.
+
 ---
 
 ## 📖 About the Project

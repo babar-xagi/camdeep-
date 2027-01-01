@@ -116,6 +116,8 @@ class BlogPost(models.Model):
 
     featured_image = models.ImageField(
         upload_to='cms/blog/',
+        blank=True,
+        null=True,
         help_text=_('Featured image')
     )
 

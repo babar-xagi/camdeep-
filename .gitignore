@@ -144,6 +144,14 @@ celerybeat.pid
 .venv
 env/
 venv/
+frontend/node_modules/
+frontend/.svelte-kit/
+frontend/build/
+frontend/.env
+frontend/.env.*
+staticfiles/
+media/cms/
+media/certificate_templates/
 ENV/
 env.bak/
 venv.bak/
