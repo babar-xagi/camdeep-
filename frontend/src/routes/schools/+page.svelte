@@ -28,21 +28,22 @@
 	});
 </script>
 
-<section class="mx-auto max-w-6xl px-4 py-16">
-	<h1 class="text-5xl">Partner schools</h1>
-	<p class="mt-4 max-w-2xl text-navy/70">Schools appear here when the partnership is active and the MOU is signed.</p>
+<section class="page">
+	<p class="eyebrow">Partnerships</p>
+	<h1 class="mt-4 text-5xl md:text-6xl">Partner schools</h1>
+	<p class="lede">Schools appear here when the partnership is active and the MOU is signed.</p>
 	{#if error}<p class="mt-8 text-red-700">{error}</p>{/if}
 	{#if loaded && !schools.length && !error}
-		<p class="mt-10 rounded-2xl bg-sand p-8">No partner schools are public yet.</p>
+		<p class="card mt-10 p-8">No partner schools are public yet.</p>
 	{/if}
 	<div class="mt-10 grid gap-5 md:grid-cols-2">
 		{#each schools as school}
-			<a href={`/schools/${school.slug}`} class="rounded-2xl border border-navy/10 bg-white p-6">
-				<p class="text-sm font-semibold text-gold">MOU signed</p>
-				<h2 class="mt-2 text-2xl">{school.name}</h2>
-				<p class="text-sm text-navy/60">{school.city}, {school.state_province}</p>
+			<a href={`/schools/${school.slug}`} class="card card-hover p-6">
+				<p class="eyebrow">MOU signed</p>
+				<h2 class="mt-4 text-2xl">{school.name}</h2>
+				<p class="text-sm text-navy/55">{school.city}, {school.state_province}</p>
 				<p class="mt-3 text-navy/70">{school.description}</p>
-				<p class="mt-4 text-sm">Principal: {school.principal_name}</p>
+				<p class="mt-4 text-sm font-semibold">Principal: {school.principal_name}</p>
 			</a>
 		{/each}
 	</div>

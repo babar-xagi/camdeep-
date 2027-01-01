@@ -41,21 +41,22 @@
 	});
 </script>
 
-<section class="mx-auto max-w-xl px-4 py-16">
-	<h1 class="text-4xl">Verify a certificate</h1>
-	<form class="mt-8 flex gap-3" onsubmit={verify}>
-		<input class="flex-1 rounded-xl border border-navy/15 px-4 py-3" placeholder="Certificate ID" bind:value={certificateId} required />
-		<button class="rounded-full bg-blue px-5 py-3 font-semibold text-white">Verify</button>
+<section class="page page-narrow">
+	<p class="eyebrow">Certificates</p>
+	<h1 class="mt-4 text-5xl">Verify a certificate</h1>
+	<form class="mt-8 flex flex-col gap-3 sm:flex-row" onsubmit={verify}>
+		<input class="field" placeholder="Certificate ID" bind:value={certificateId} required />
+		<button class="btn btn-primary">Verify</button>
 	</form>
 	{#if error}<p class="mt-6 text-red-700">{error}</p>{/if}
 	{#if result}
-		<div class="mt-8 rounded-2xl border border-navy/10 bg-white p-6">
+		<div class="card mt-8 p-6">
 			<p class="text-sm font-semibold {result.is_verified ? 'text-green-700' : 'text-red-700'}">
 				{result.is_verified ? 'Valid certificate' : 'Certificate is not active'}
 			</p>
 			<h2 class="mt-2 text-2xl">{result.title}</h2>
 			<p class="mt-2">{result.student_name} · {result.school}</p>
-			<p class="mt-2 text-sm text-navy/60">Issued {result.issue_date}</p>
+			<p class="mt-2 text-sm text-navy/55">Issued {result.issue_date}</p>
 		</div>
 	{/if}
 </section>
