@@ -23,17 +23,18 @@
 	});
 </script>
 
-<section class="mx-auto max-w-3xl px-4 py-16">
+<section class="page page-narrow">
 	{#if error}
 		<p class="text-red-700">{error}</p>
 	{:else if !post}
 		<p>Loading post...</p>
 	{:else}
 		{#if post.featured_image_url}
-			<img src={mediaUrl(post.featured_image_url)} alt="" class="mb-8 h-64 w-full rounded-3xl object-cover" />
+			<img src={mediaUrl(post.featured_image_url)} alt="" class="mb-8 h-72 w-full rounded-[1.8rem] object-cover shadow-lg" />
 		{/if}
-		<h1 class="text-5xl">{post.title}</h1>
-		<p class="mt-3 text-sm text-navy/60">By {post.author}</p>
+		<p class="eyebrow">Journal</p>
+		<h1 class="mt-4 text-5xl">{post.title}</h1>
+		<p class="mt-3 text-sm text-navy/55">By {post.author}</p>
 		<div class="mt-8 whitespace-pre-line text-lg leading-8 text-navy/80">{post.content}</div>
 	{/if}
 </section>
